@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 2026 - Glittering Tree</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #0a192f 0%, #02060c 100%);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .message-container {
+            position: absolute;
+            bottom: 12%;
+            text-align: center;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 2.5s ease-out, transform 2.5s ease-out;
+        }
+
+        .message-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8),
+                         0 0 30px rgba(255, 165, 0, 0.6),
+                         0 0 45px rgba(255, 69, 0, 0.4);
+            letter-spacing: 2px;
+            margin-bottom: 0.2rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.2rem, 3vw, 2.2rem);
+            color: #e6f1ff;
+            letter-spacing: 8px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+                         0 0 20px rgba(100, 200, 255, 0.5);
+        }
+
+        .replay-btn {
+            position: absolute;
+            bottom: 58px;
+            right: 20px;
+            z-index: 3;
+            background: rgba(255, 215, 0, 0.15);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .replay-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .replay-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .site-footer {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: clamp(0.68rem, 1.5vw, 0.78rem);
+            color: rgba(230, 241, 255, 0.65);
+            letter-spacing: 0.4px;
+            line-height: 1.5;
+            padding: 0 16px;
+            pointer-events: none;
+        }
+
+        .site-footer .brand {
+            color: rgba(255, 215, 0, 0.85);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="message-container" id="message">
+        <h1>Merry Christmas</h1>
+        <h2>2026</h2>
+    </div>
+
+    <button class="replay-btn" id="replayBtn">Replay Magic</button>
+
+    <footer class="site-footer">
+        <div>&copy; 2026 <span class="brand">Rivero Workspace Surabaya</span>. All rights reserved. &bull; Dibuat: 28 Desember 2026</div>
+        <div>Jalan Manyar Rejo III No. 15, Surabaya</div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const messageEl = document.getElementById('message');
+        const replayBtn = document.getElementById('replayBtn');
+
+        let width, height;
+        let particles = [];
+        let snowflakes = [];
+        let starParticles = [];
+        let animationTime = 0;
+        let textShown = false;
+
+        // Color palette for the glittering dust & tree
+        const colors = [
+            '#ffd700', // Gold
+            '#fff8dc', // Cornsilk / Warm white
+            '#ffdf00', // Golden yellow
+            '#00ff7f', // Spring green (subtle tree tint)
+            '#2ecc71', // Emerald green
+            '#ff4757', // Ornament red
+            '#70a1ff'  // Cool shimmer blue
+        ];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', () => {
+            resize();
+            init();
+        });
+
+        class Particle {
+            constructor(targetX, targetY, color, isTrunk = false, isOrnament = false) {
+                // Start randomly scattered across the screen like floating dust
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.color = color;
+                this.isTrunk = isTrunk;
+                this.isOrnament = isOrnament;
+                
+                this.size = isOrnament ? Math.random() * 2.5 + 2 : Math.random() * 2 + 0.8;
+                this.baseSize = this.size;
+                
+                // Animation properties
+                this.speed = Math.random() * 0.02 + 0.012;
+                this.delay = Math.random() * 120; // Staggered start for flowing effect
+                this.angle = Math.random() * Math.PI * 2;
+                this.sparkleSpeed = Math.random() * 0.08 + 0.03;
+                this.opacity = 0;
+                this.swirlRadius = Math.random() * 80 + 20;
+            }
+
+            update(time) {
+                if (time > this.delay) {
+                    const dx = this.targetX - this.x;
+                    const dy = this.targetY - this.y;
+                    
+                    // Smooth easing toward target
+                    this.x += dx * this.speed;
+                    this.y += dy * this.speed;
+
+                    // Fade in
+                    if (this.opacity < 1) {
+                        this.opacity += 0.015;
+                    }
+
+                    // Gentle sparkle / glitter pulse
+                    this.angle += this.sparkleSpeed;
+                    this.size = this.baseSize + Math.sin(this.angle) * (this.baseSize * 0.45);
+                } else {
+                    // Gently drift while waiting to be pulled into the tree
+                    this.x += Math.sin(time * 0.02 + this.angle) * 0.4;
+                    this.y += Math.cos(time * 0.02 + this.angle) * 0.4;
+                    this.opacity = Math.min(0.4, time / 100);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, this.opacity));
+                ctx.fillStyle = this.color;
+                
+                // Add glow effect to glitter and ornaments
+                if (this.isOrnament || Math.sin(this.angle) > 0.6) {
+                    ctx.shadowBlur = this.isOrnament ? 12 : 8;
+                    ctx.shadowColor = this.color;
+                }
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, Math.max(0.5, this.size), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Snowflake {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height;
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = -10;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = Math.random() * 0.8 + 0.3;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y > height) this.reset();
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createTreeTargets() {
+            particles = [];
+            starParticles = [];
+
+            const centerX = width / 2;
+            const treeHeight = Math.min(height * 0.58, 460);
+            const treeTopY = height * 0.14;
+            const maxRadius = treeHeight * 0.42;
+
+            // 1. Spiral Garland & Tree Foliage Dust
+            const totalTreeParticles = 950;
+            const spirals = 9;
+
+            for (let i = 0; i < totalTreeParticles; i++) {
+                const progress = i / totalTreeParticles; // 0 (top) to 1 (bottom)
+                const y = treeTopY + progress * treeHeight;
+                const radiusAtY = progress * maxRadius;
+
+                // Mix of spiral ribbons and filled cone dust
+                let angle, xOffset;
+                if (i % 3 === 0) {
+                    // Tight shimmering spiral garland
+                    angle = progress * Math.PI * 2 * spirals;
+                    xOffset = Math.sin(angle) * radiusAtY;
+                } else {
+                    // Natural cone scattering
+                    angle = Math.random() * Math.PI * 2;
+                    xOffset = (Math.random() - 0.5) * 2 * radiusAtY * Math.sqrt(Math.random());
+                }
+
+                const targetX = centerX + xOffset;
+                const targetY = y + (Math.random() - 0.5) * 12;
+
+                // Color assignment
+                let color;
+                let isOrnament = false;
+                if (i % 3 === 0) {
+                    color = Math.random() > 0.3 ? '#ffd700' : '#fff8dc'; // Gold garland
+                } else if (Math.random() > 0.91) {
+                    // Random glowing ornaments
+                    const ornamentColors = ['#ff4757', '#ffd700', '#70a1ff', '#ff9f43'];
+                    color = ornamentColors[Math.floor(Math.random() * ornamentColors.length)];
+                    isOrnament = true;
+                } else {
+                    // Greenish & golden glitter foliage
+                    color = Math.random() > 0.35 ? '#2ecc71' : (Math.random() > 0.5 ? '#1abc9c' : '#ffeaa7');
+                }
+
+                particles.push(new Particle(targetX, targetY, color, false, isOrnament));
+            }
+
+            // 2. Tree Trunk Dust
+            const trunkHeight = treeHeight * 0.14;
+            const trunkWidth = maxRadius * 0.22;
+            const trunkTopY = treeTopY + treeHeight;
+
+            for (let i = 0; i < 80; i++) {
+                const targetX = centerX + (Math.random() - 0.5) * trunkWidth;
+                const targetY = trunkTopY + Math.random() * trunkHeight;
+                const color = Math.random() > 0.5 ? '#8d6e63' : '#d4af37';
+                particles.push(new Particle(targetX, targetY, color, true, false));
+            }
+
+            // 3. Top Star (5-pointed star made of bright gold dust)
+            const starRadiusOuter = Math.min(26, treeHeight * 0.06);
+            const starRadiusInner = starRadiusOuter * 0.45;
+            const starCenterY = treeTopY - starRadiusOuter * 0.4;
+
+            for (let i = 0; i < 60; i++) {
+                const angle = (i / 60) * Math.PI * 2;
+                const pointIndex = Math.floor((angle / (Math.PI * 2)) * 10);
+                const r = pointIndex % 2 === 0 ? starRadiusOuter : starRadiusInner;
+                const targetX = centerX + Math.cos(angle - Math.PI / 2) * r * (0.6 + Math.random() * 0.4);
+                const targetY = starCenterY + Math.sin(angle - Math.PI / 2) * r * (0.6 + Math.random() * 0.4);
+                starParticles.push(new Particle(targetX, targetY, '#fff200', false, true));
+            }
+        }
+
+        function init() {
+            resize();
+            animationTime = 0;
+            textShown = false;
+            messageEl.classList.remove('visible');
+            replayBtn.classList.remove('visible');
+
+            createTreeTargets();
+
+            snowflakes = [];
+            for (let i = 0; i < 90; i++) {
+                snowflakes.push(new Snowflake());
+            }
+        }
+
+        function animate() {
+            // Subtle trail effect for glittering dust movement
+            ctx.fillStyle = 'rgba(2, 6, 12, 0.25)';
+            ctx.fillRect(0, 0, width, height);
+
+            animationTime++;
+
+            // Draw ambient snowfall
+            for (const flake of snowflakes) {
+                flake.update();
+                flake.draw();
+            }
+
+            // Draw tree dust particles
+            for (const p of particles) {
+                p.update(animationTime);
+                p.draw();
+            }
+
+            // Draw top star particles
+            for (const sp of starParticles) {
+                sp.update(animationTime);
+                sp.draw();
+            }
+
+            // Draw glowing core halo for the top star once formed
+            if (animationTime > 180) {
+                const starAlpha = Math.min(0.6, (animationTime - 180) / 100);
+                const centerX = width / 2;
+                const treeHeight = Math.min(height * 0.58, 460);
+                const treeTopY = height * 0.14;
+                const starCenterY = treeTopY - Math.min(26, treeHeight * 0.06) * 0.4;
+
+                const grad = ctx.createRadialGradient(centerX, starCenterY, 2, centerX, starCenterY, 45);
+                grad.addColorStop(0, `rgba(255, 250, 200, ${starAlpha})`);
+                grad.addColorStop(0.4, `rgba(255, 215, 0, ${starAlpha * 0.5})`);
+                grad.addColorStop(1, 'rgba(255, 215, 0, 0)');
+                
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(centerX, starCenterY, 45, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Reveal "Merry Christmas 2026" text after the tree finishes forming
+            if (animationTime > 210 && !textShown) {
+                textShown = true;
+                messageEl.classList.add('visible');
+                replayBtn.classList.add('visible');
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        replayBtn.addEventListener('click', init);
+
+        // Start animation
+        init();
+        animate();
+    </script>
+</body>
+</html>
