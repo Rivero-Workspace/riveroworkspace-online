@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Happy New Year 2027 — Rivero Workspace Surabaya</title>
+  <desc id="desc">Ucapan Tahun Baru 2027 bergaya Quiet Luxury dari Rivero Workspace Surabaya (PT Aliran Berkat Abadi), Jl. Manyar Rejo III No. 15, Surabaya.</desc>
+
+  <defs>
+    <!-- Deep Midnight Navy to Charcoal Backdrop -->
+    <radialGradient id="bgRadial" cx="50%" cy="38%" r="72%" fx="50%" fy="32%">
+      <stop offset="0%" stop-color="#141C2B" />
+      <stop offset="52%" stop-color="#0C121D" />
+      <stop offset="100%" stop-color="#070A11" />
+    </radialGradient>
+
+    <!-- Warm Champagne Ambient Glow behind headline -->
+    <radialGradient id="champagneGlow" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#D6B87C" stop-opacity="0.16" />
+      <stop offset="48%" stop-color="#A8844A" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#080C14" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Soft Gold Glow behind Location Pin -->
+    <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E5CA90" stop-opacity="0.48" />
+      <stop offset="45%" stop-color="#D6B87C" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#D6B87C" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Metallic Champagne Gold Line Gradient (userSpaceOnUse so 0-height lines render) -->
+    <linearGradient id="goldLine" gradientUnits="userSpaceOnUse" x1="430" y1="0" x2="770" y2="0">
+      <stop offset="0%" stop-color="#A8844A" stop-opacity="0" />
+      <stop offset="22%" stop-color="#D6B87C" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#F1DFB6" stop-opacity="0.98" />
+      <stop offset="78%" stop-color="#D6B87C" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#A8844A" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Full-Width Horizon Baseline Gradient -->
+    <linearGradient id="horizonLine" gradientUnits="userSpaceOnUse" x1="64" y1="0" x2="1136" y2="0">
+      <stop offset="0%" stop-color="#A8844A" stop-opacity="0" />
+      <stop offset="15%" stop-color="#D6B87C" stop-opacity="0.52" />
+      <stop offset="50%" stop-color="#F1DFB6" stop-opacity="0.75" />
+      <stop offset="85%" stop-color="#D6B87C" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#A8844A" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Skyline Hairline Fade -->
+    <linearGradient id="skylineGrad" gradientUnits="userSpaceOnUse" x1="64" y1="0" x2="1136" y2="0">
+      <stop offset="0%" stop-color="#A8844A" stop-opacity="0" />
+      <stop offset="14%" stop-color="#D6B87C" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#E6CFA0" stop-opacity="0.78" />
+      <stop offset="86%" stop-color="#D6B87C" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#A8844A" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Route Curve Gradient -->
+    <linearGradient id="routeGrad" gradientUnits="userSpaceOnUse" x1="628" y1="504" x2="1018" y2="316">
+      <stop offset="0%" stop-color="#A8844A" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#D6B87C" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#F4E5C0" stop-opacity="0.98" />
+    </linearGradient>
+
+    <!-- Gold Text Accent Gradient -->
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5E6C4" />
+      <stop offset="52%" stop-color="#D6B87C" />
+      <stop offset="100%" stop-color="#AD884B" />
+    </linearGradient>
+
+    <!-- Subtle Hairline Border Gradient -->
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D6B87C" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#A8844A" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#D6B87C" stop-opacity="0.34" />
+    </linearGradient>
+
+    <!-- Subtle Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="62%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#030508" stop-opacity="0.58" />
+    </radialGradient>
+
+    <!-- Subtle Skyline Fill -->
+    <linearGradient id="skylineFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D6B87C" stop-opacity="0.065" />
+      <stop offset="100%" stop-color="#D6B87C" stop-opacity="0" />
+    </linearGradient>
+
+    <style>
+      .eyebrow {
+        font-family: 'Plus Jakarta Sans', 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 5.5px;
+        fill: #D6B87C;
+      }
+      .headline {
+        font-family: 'Cormorant Garamond', 'Playfair Display', 'Bitstream Charter', 'Liberation Serif', Georgia, serif;
+        font-size: 58px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        fill: #F6F3EC;
+        font-variant-numeric: lining-nums;
+      }
+      .year {
+        font-family: 'Cormorant Garamond', 'Playfair Display', 'Bitstream Charter', 'Liberation Serif', Georgia, serif;
+        font-size: 122px;
+        font-weight: 600;
+        letter-spacing: 10px;
+        fill: url(#goldText);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .subtitle {
+        font-family: 'Plus Jakarta Sans', 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 300;
+        letter-spacing: 0.9px;
+        fill: #D0C9BA;
+      }
+      .pin-label {
+        font-family: 'Plus Jakarta Sans', 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        fill: #E7D2A3;
+      }
+      .pin-sub {
+        font-family: 'Plus Jakarta Sans', 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 1.4px;
+        fill: #9D9688;
+      }
+      .footer {
+        font-family: 'Plus Jakarta Sans', 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
+        font-size: 13.5px;
+        font-weight: 400;
+        letter-spacing: 2.2px;
+        fill: #B8B09F;
+      }
+    </style>
+  </defs>
+
+  <!-- Base Layers -->
+  <rect width="1200" height="630" fill="url(#bgRadial)" />
+  <rect width="1200" height="630" fill="url(#champagneGlow)" />
+
+  <!-- Faint Concentric Horizon Arcs (Architectural Depth) -->
+  <g fill="none" stroke="#D6B87C" stroke-opacity="0.06" stroke-width="0.9">
+    <circle cx="600" cy="495" r="240" />
+    <circle cx="600" cy="495" r="355" />
+    <circle cx="600" cy="495" r="470" />
+    <circle cx="600" cy="495" r="590" />
+  </g>
+
+  <!-- Subtle Outer Decorative Frame (Safe zone for text remains >= 64px) -->
+  <rect x="34" y="34" width="1132" height="562" fill="none" stroke="url(#frameGrad)" stroke-width="1" />
+  <!-- Delicate Corner Accents -->
+  <g stroke="#D6B87C" stroke-opacity="0.58" stroke-width="1.2" fill="none">
+    <path d="M34 56 L34 34 L56 34" />
+    <path d="M1144 34 L1166 34 L1166 56" />
+    <path d="M34 574 L34 596 L56 596" />
+    <path d="M1144 596 L1166 596 L1166 574" />
+  </g>
+
+  <!-- Floating Champagne Gold Particles -->
+  <g fill="#E5C98E">
+    <circle cx="118" cy="128" r="1.4" opacity="0.55" />
+    <circle cx="164" cy="212" r="0.9" opacity="0.35" />
+    <circle cx="222" cy="108" r="1.1" opacity="0.45" />
+    <circle cx="276" cy="168" r="0.8" opacity="0.3" />
+    <circle cx="132" cy="306" r="1.0" opacity="0.38" />
+    <circle cx="256" cy="264" r="1.5" opacity="0.48" />
+    <circle cx="348" cy="120" r="0.9" opacity="0.28" />
+    <circle cx="842" cy="112" r="1.0" opacity="0.34" />
+    <circle cx="916" cy="176" r="1.6" opacity="0.58" />
+    <circle cx="984" cy="124" r="1.1" opacity="0.42" />
+    <circle cx="1056" cy="186" r="1.3" opacity="0.5" />
+    <circle cx="1094" cy="138" r="0.8" opacity="0.32" />
+    <circle cx="1044" cy="284" r="1.1" opacity="0.36" />
+    <circle cx="888" cy="242" r="0.9" opacity="0.3" />
+    <circle cx="192" cy="378" r="1.2" opacity="0.4" />
+    <circle cx="318" cy="346" r="0.9" opacity="0.32" />
+    <circle cx="964" cy="336" r="1.2" opacity="0.44" />
+    <circle cx="1078" cy="372" r="0.9" opacity="0.35" />
+  </g>
+  <!-- Tiny Four-Point Champagne Sparkles -->
+  <g fill="#F3E2BA" opacity="0.7">
+    <path d="M188 156 L190 163 L197 165 L190 167 L188 174 L186 167 L179 165 L186 163 Z" />
+    <path d="M1018 154 L1020.5 162 L1028.5 164.5 L1020.5 167 L1018 175 L1015.5 167 L1007.5 164.5 L1015.5 162 Z" />
+    <path d="M936 286 L937.5 291 L942.5 292.5 L937.5 294 L936 299 L934.5 294 L929.5 292.5 L934.5 291 Z" />
+    <path d="M294 226 L295.3 230.5 L299.8 231.8 L295.3 233.1 L294 237.6 L292.7 233.1 L288.2 231.8 L292.7 230.5 Z" />
+  </g>
+
+  <!-- Surabaya Hairline Architectural Silhouette (y ~ 414..508, clear of subtitle at y=374) -->
+  <g transform="translate(0, 13)" stroke="url(#skylineGrad)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" fill="url(#skylineFill)">
+    <!-- Continuous Base Skyline Contour -->
+    <path d="M 64 495
+             L 132 495 L 132 478 L 154 478 L 154 460 L 178 460 L 178 472 L 194 472 L 194 495
+             L 220 495 L 220 452 L 236 442 L 252 452 L 252 495
+             L 272 495 L 272 468 L 296 468 L 296 495
+             L 318 495 L 318 430 L 340 430 L 340 444 L 352 444 L 352 495
+             L 382 495 L 382 472 L 404 472 L 404 495
+             L 426 495 L 434 418 L 437 401 L 440 418 L 448 495
+             L 474 495 L 474 466 L 500 466 L 500 495
+             L 528 495 L 528 446 L 552 440 L 574 446 L 574 495
+             L 626 495 L 626 458 L 656 458 L 656 495
+             L 682 495 L 682 434 L 710 434 L 710 460 L 726 460 L 726 495
+             L 764 495 L 764 476 L 800 476 L 800 495
+             L 1068 495 L 1068 470 L 1094 470 L 1094 495 L 1136 495" />
+
+    <!-- Subtle Vertical Tower Details -->
+    <g stroke="#D6B87C" stroke-opacity="0.28" stroke-width="0.8">
+      <line x1="236" y1="448" x2="236" y2="495" />
+      <line x1="329" y1="436" x2="329" y2="495" />
+      <line x1="437" y1="406" x2="437" y2="495" />
+      <line x1="552" y1="446" x2="552" y2="495" />
+      <line x1="696" y1="440" x2="696" y2="495" />
+    </g>
+
+    <!-- Stylized Suramadu Bridge (Right side horizon) -->
+    <path d="M 792 495 Q 860 474 926 474 Q 992 474 1064 495" fill="none" stroke-opacity="0.6" />
+    <!-- Left Pylon -->
+    <path d="M 862 495 L 866 422 L 871 422 L 875 495" fill="none" />
+    <line x1="864" y1="444" x2="873" y2="444" />
+    <!-- Right Pylon -->
+    <path d="M 976 495 L 980 422 L 985 422 L 989 495" fill="none" />
+    <line x1="978" y1="444" x2="987" y2="444" />
+    <!-- Cable Stays -->
+    <g stroke="#D6B87C" stroke-opacity="0.34" stroke-width="0.75">
+      <line x1="868" y1="426" x2="826" y2="486" />
+      <line x1="868" y1="432" x2="840" y2="482" />
+      <line x1="868" y1="426" x2="910" y2="474" />
+      <line x1="868" y1="432" x2="896" y2="475" />
+      <line x1="982" y1="426" x2="940" y2="474" />
+      <line x1="982" y1="432" x2="954" y2="475" />
+      <line x1="982" y1="426" x2="1024" y2="486" />
+      <line x1="982" y1="432" x2="1010" y2="482" />
+    </g>
+  </g>
+
+  <!-- Subtle Horizon Baseline -->
+  <line x1="64" y1="508" x2="1136" y2="508" stroke="url(#horizonLine)" stroke-width="1" />
+
+  <!-- Subtle Route Curve sweeping gracefully toward the left of the Gold Location Pin (no label overlap) -->
+  <path d="M 628 508 C 724 494, 800 412, 892 346 C 938 314, 976 300, 1006 298"
+        fill="none" stroke="url(#routeGrad)" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.78" />
+
+  <!-- Gold Pin Marker — Jl. Manyar Rejo III No. 15 -->
+  <g transform="translate(1034, 296)">
+    <circle cx="0" cy="0" r="56" fill="url(#pinGlow)" />
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#D6B87C" stroke-opacity="0.24" stroke-width="1" />
+    <circle cx="0" cy="0" r="19" fill="none" stroke="#D6B87C" stroke-opacity="0.48" stroke-width="1.1" />
+    <!-- Refined Teardrop Pin -->
+    <path d="M 0 -28 C -9.8 -28 -17.5 -20.2 -17.5 -10.4 C -17.5 2.4 0 18 0 18 C 0 18 17.5 2.4 17.5 -10.4 C 17.5 -20.2 9.8 -28 0 -28 Z"
+          fill="#101827" stroke="#E8D2A2" stroke-width="1.8" />
+    <circle cx="0" cy="-10.4" r="5.2" fill="#D6B87C" />
+    <circle cx="0" cy="0" r="2.2" fill="#F4E5C0" />
+  </g>
+  <!-- Pin Callout Label (Clear of route line and inside safe zone x <= 1136) -->
+  <g text-anchor="middle">
+    <text x="1034" y="352" class="pin-label">JL. MANYAR REJO III</text>
+    <text x="1034" y="370" class="pin-sub">NO. 15 &#183; SURABAYA</text>
+  </g>
+
+  <!-- Minimal Left-Side Compass Emblem (Architectural Symmetry with Pin) -->
+  <g transform="translate(166, 296)" opacity="0.44" stroke="#D6B87C" fill="none" stroke-width="0.9">
+    <circle cx="0" cy="0" r="28" stroke-opacity="0.42" />
+    <circle cx="0" cy="0" r="18" stroke-opacity="0.26" />
+    <line x1="0" y1="-34" x2="0" y2="34" />
+    <line x1="-34" y1="0" x2="34" y2="0" />
+    <path d="M 0 -10 L 3 0 L 0 10 L -3 0 Z" fill="#D6B87C" fill-opacity="0.72" stroke="none" />
+  </g>
+
+  <!-- Top Eyebrow with Flanking Hairlines -->
+  <g>
+    <line x1="336" y1="109" x2="404" y2="109" stroke="#D6B87C" stroke-opacity="0.5" stroke-width="1" />
+    <text x="600" y="114" text-anchor="middle" class="eyebrow">RIVERO WORKSPACE SURABAYA</text>
+    <line x1="796" y1="109" x2="864" y2="109" stroke="#D6B87C" stroke-opacity="0.5" stroke-width="1" />
+  </g>
+
+  <!-- Main Title Block (Perfectly centered, high contrast, safe zone >= 64px) -->
+  <g text-anchor="middle">
+    <text x="600" y="194" class="headline">Happy New Year</text>
+    <text x="600" y="300" class="year">2027</text>
+
+    <!-- Delicate Ornament Line Divider -->
+    <line x1="436" y1="334" x2="582" y2="334" stroke="url(#goldLine)" stroke-width="1" />
+    <path d="M 600 329 L 605 334 L 600 339 L 595 334 Z" fill="#D6B87C" opacity="0.92" />
+    <line x1="618" y1="334" x2="764" y2="334" stroke="url(#goldLine)" stroke-width="1" />
+
+    <!-- Required Subtext -->
+    <text x="600" y="373" class="subtitle">Dari Surabaya menuju ruang tempat bisnis bertumbuh</text>
+  </g>
+
+  <!-- Footer Line & Required Text (y = 550, inside safe zone y <= 566) -->
+  <g text-anchor="middle">
+    <text x="600" y="550" class="footer">Jl. Manyar Rejo III No. 15  &#8226;  www.riveroworkspace.online</text>
+  </g>
+
+  <!-- Subtle Edge Vignette -->
+  <rect width="1200" height="630" fill="url(#vignette)" pointer-events="none" />
+</svg>
